@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Lint and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      # Blender is not installed here. The tests cover the scene sampling, the
+      # grading rules and the label files, which is where a wrong label could
+      # slip in without anyone noticing.
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest ruff==0.17.3 numpy opencv-python-headless
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Test
+        run: pytest

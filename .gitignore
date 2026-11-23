@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Rendered and photographed images are rebuilt or kept outside git.
+# Small samples for the README live in docs/.
+data/
+!data/.gitkeep
+runs/
